@@ -105,7 +105,7 @@ function SiteLayout({ language, onLanguageChange }: { language: Language; onLang
     </main>
     <footer className="site-footer">
       <div className="footer-inner">
-        <p>© {new Date().getFullYear()} {site.name[language]} · {ui.footer[language]}</p>
+        <p>© {new Date().getFullYear()} <strong>{site.name[language]}</strong> · {ui.footer[language]}</p>
         <ProfileLinks language={language} />
       </div>
     </footer>
@@ -167,11 +167,15 @@ function HomePage() {
   const language = useLanguage()
   useDocumentTitle(language === 'zh' ? '孟洋 — 个人学术主页' : 'Meng Yang — Academic homepage')
   return <>
-    <section className="intro">
+    <section className="masthead">
       <h1>{site.heroTitle[language]}</h1>
-      <p className="intro-text">{site.heroDescription[language]}</p>
-      <p className="intro-meta">{site.availability[language]}</p>
-      <ProfileLinks language={language} />
+      <div className="masthead-row">
+        <p className="masthead-text">{site.heroDescription[language]}</p>
+        <div className="masthead-side">
+          <p className="masthead-keywords">{site.availability[language]}</p>
+          <ProfileLinks language={language} />
+        </div>
+      </div>
     </section>
 
     <Block
