@@ -9,9 +9,11 @@ src/
 ├── AcademicSite.tsx          全站路由、页面与双语交互
 ├── main.tsx                 主页入口（BrowserRouter 只在这里出现）
 ├── poreboost-main.tsx       原始超分演示的独立入口
+├── agents-main.tsx          StateMemory 记忆研究案例的独立入口
 ├── App.tsx                  原始超分演示，视觉与交互保持原样
 ├── App.css                  原始超分演示样式
 ├── cases/poreboost/ResearchUI.tsx 原始演示的交互组件
+├── cases/agents/            大模型智能体记忆案例（组件、样式与数据）
 ├── homepage.css             主页、研究、写作与关于页样式
 ├── content/
 │   ├── site.ts              姓名、首页介绍、关于信息与通用文案
@@ -20,7 +22,7 @@ src/
 │   └── posts/               中英双语文章
 └── cases/poreboost/assets/   已核验的案例图像模块
 
-poreboost.html 是独立演示的 HTML 入口，与主页分开构建，避免两套全局样式相互影响。
+poreboost.html、three-sr.html 与 agents.html 是独立案例的 HTML 入口，与主页分开构建，避免多套全局样式相互影响。
 ```
 
 ## 修改个人信息
@@ -97,7 +99,7 @@ research: super-resolution
 3. 在对应研究主线的 `interactive` 中填写案例地址。
 4. 验证案例内部锚点、外部资源、手机布局和全部交互。
 
-超分案例地址为 `/research/super-resolution/interactive`。它只在访客进入时加载，不影响首页初始体积。
+现有案例地址：超分为 `/research/super-resolution/interactive`，三维超分科普为 `/research/super-resolution/3d`，StateMemory 记忆研究为 `/research/llm-agents/interactive`。它们只在访客进入时加载，不影响首页初始体积。
 
 ## 本地运行与检查
 

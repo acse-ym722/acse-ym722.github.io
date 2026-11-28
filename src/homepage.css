@@ -171,14 +171,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .masthead-keywords {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
   margin: 0;
   color: var(--blue);
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.65;
 }
-.masthead-keywords > span { white-space: nowrap; }
-.keyword-separator { color: var(--ink-3); font-weight: 400; }
 
 /* Profile links */
 
@@ -291,7 +292,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
 .timeline li {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-columns: 6.75rem minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.2rem 0;
   border-bottom: 1px solid var(--hair);

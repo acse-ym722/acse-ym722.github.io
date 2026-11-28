@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Fingerprint, Github, GraduationCap } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -173,10 +173,7 @@ function HomePage() {
         <p className="masthead-text">{site.heroDescription[language]}</p>
         <div className="masthead-side">
           <p className="masthead-keywords">
-            {site.availability[language].split(' · ').map((keyword, index) => <Fragment key={keyword}>
-              {index > 0 && <span className="keyword-separator"> · </span>}
-              <span>{keyword}</span>
-            </Fragment>)}
+            {site.availability[language].split(' · ').map(keyword => <span key={keyword}>{keyword}</span>)}
           </p>
           <ProfileLinks language={language} />
         </div>
@@ -392,6 +389,15 @@ function ThreeSrCase() {
   />
 }
 
+function AgentsCase() {
+  useDocumentTitle('StateMemory — 交互式研究讲解 — Meng Yang')
+  return <iframe
+    className="interactive-case-frame"
+    src="/agents.html"
+    title="StateMemory 大模型智能体记忆研究交互讲解 / Interactive LLM agent memory research note"
+  />
+}
+
 export default function AcademicSite() {
   const [language, setLanguage] = useState<Language>(() => {
     try { return localStorage.getItem('preferred-language') === 'en' ? 'en' : 'zh' } catch { return 'zh' }
@@ -407,6 +413,7 @@ export default function AcademicSite() {
     <Routes>
       <Route path="/research/super-resolution/interactive" element={<InteractiveCase />} />
       <Route path="/research/super-resolution/3d" element={<ThreeSrCase />} />
+      <Route path="/research/llm-agents/interactive" element={<AgentsCase />} />
       <Route element={<SiteLayout language={language} onLanguageChange={changeLanguage} />}>
         <Route index element={<HomePage />} />
         <Route path="research" element={<ResearchPage />} />

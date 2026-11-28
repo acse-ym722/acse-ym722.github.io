@@ -13,12 +13,12 @@ export const site = {
     en: 'Research, writing, and a living archive of ideas.',
   } satisfies LocalizedText,
   heroDescription: {
-    zh: '香港理工大学计算学博士研究生，与东方理工大学联合培养。研究把计算机视觉用于数字岩心成像，从全局低分辨率与局部高分辨率扫描中学习跨尺度映射，重建兼顾大视野与微细孔隙的三维岩心；也关注计算流体力学与大语言模型如何进入油气工程。',
-    en: 'PhD student in Computing at The Hong Kong Polytechnic University, working with the Eastern Institute of Technology. I apply computer vision to digital rock imaging, learning cross-scale mappings from global low-resolution and local high-resolution scans to reconstruct 3D cores that keep both field of view and fine pore structure. I also work on bringing computational fluid dynamics and large language models into petroleum engineering.',
+    zh: '香港理工大学计算学博士研究生，与东方理工大学联合培养。研究大语言模型智能体如何在长程工业工作流中记住并核对不断变化的状态：当前参数、哪次运行产生了哪个结果、哪份配置仍然有效。围绕这一主线，我也研究配置驱动的软件控制、多智能体协作，以及面向油气领域的评测基准。',
+    en: 'PhD student in Computing at The Hong Kong Polytechnic University, working with the Eastern Institute of Technology. I study how LLM agents remember and verify evolving task states across long-horizon industrial workflows: which parameter is current, which run produced which result, and which configuration is still valid. Alongside this, I work on configuration-driven software control, multi-agent collaboration, and evaluation benchmarks for petroleum engineering.',
   } satisfies LocalizedText,
   availability: {
-    zh: '数字岩心 · 图像超分辨率 · 多孔介质 · 大语言模型',
-    en: 'Digital rock · Super-resolution · Porous media · Large language models',
+    zh: '大模型智能体 · 记忆与状态追踪 · 工业软件控制 · 油气工程',
+    en: 'LLM agents · Memory and state tracking · Industrial software control · Petroleum engineering',
   } satisfies LocalizedText,
   research: [
     {
@@ -49,12 +49,16 @@ export const site = {
       en: 'I am Meng Yang, a PhD student in Computing at The Hong Kong Polytechnic University since 2024, in collaboration with the Eastern Institute of Technology. I completed an MSc in Applied Computational Science and Engineering at Imperial College London and my undergraduate degree at China University of Petroleum, Beijing.',
     },
     {
-      zh: '我的主要研究是数字岩心成像中的超分辨率。micro-CT 的大视野与高分辨率难以兼得：视野越大，体素越粗，微细孔隙就越模糊。我的做法是让局部高分辨率扫描“教会”模型理解全局图像，学习低分辨率到高分辨率的跨尺度映射，再用于完整三维岩心，并进一步研究分辨率外推与下采样过程中的信息保留。相关工作以第一作者发表于 SPE Journal（2026）。',
-      en: 'My main work is super-resolution for digital rock imaging. Micro-CT trades field of view against resolution: the larger the field, the coarser the voxel and the blurrier the fine pores. I let local high-resolution scans teach a model to read global images, learning a low-resolution to high-resolution cross-scale mapping, and apply it to complete 3D cores; I then study resolution extrapolation and what information survives downsampling. This work appears as a first-author paper in SPE Journal (2026).',
+      zh: '我现在的主要研究是大语言模型智能体中的记忆与状态追踪。检索增强生成能找到与问题相关的片段，但工程决策要求的是“当前有效”：同一个参数在日志里出现多次，旧值同样相关，甚至更常见。我提出 StateMemory，在语义检索之上构建查询时的变量级状态——抽取取值、记录时间与证据、形成状态候选，再由证据决定是使用状态、回退检索，还是不回答。在 LongMemEval 上，三个基座模型的平均得分提升 7.3 个百分点。',
+      en: 'My current work centres on memory and state tracking for LLM agents. Retrieval-augmented generation finds snippets relevant to a question, but engineering decisions need what is currently valid: the same parameter appears many times in a log, and older values are just as relevant, sometimes more frequent. I developed StateMemory, a query-time, variable-scoped state layer on top of semantic retrieval: it extracts values, records time and evidence, resolves a state candidate, and then decides whether to use that state, fall back to retrieval, or abstain. On LongMemEval it improves the average score by 7.3 points across three base models.',
     },
     {
-      zh: '除此之外，我也把计算流体力学、数值模拟与大语言模型放进油气问题的链条里：从测井解释的多智能体协同，到面向专业领域的推理评测。长期目标是把 AI 方法与传统能源行业真正接起来，而不停留在演示层面。如果你在做相近的方向，欢迎交流。',
-      en: 'Beyond imaging, I connect computational fluid dynamics, numerical simulation and large language models to petroleum problems, from multi-agent collaboration for well-log interpretation to benchmarks for expert-domain reasoning. The longer-term goal is to make AI methods genuinely part of the energy industry rather than a demonstration. I am always glad to hear from people working on similar questions.',
+      zh: '这条主线来自两个已完成的工作流研究：单智能体通过配置文件控制工业软件，多智能体协作完成端到端的井筒解释。为了让智能体有可靠的领域基础，我也在构建 PetroBench——覆盖 19 个石油工程子领域、38,581 道题的评测集，以及在其上训练的领域模型 GAIA。此前，我的数字岩心超分辨率工作以第一作者发表于 SPE Journal（2026）；那段经历让我习惯于追问：模型补出的细节，是否真的具有物理意义。',
+      en: 'The line grew out of two completed workflow studies: a single agent controlling industrial software through configuration files, and multiple agents automating end-to-end well-log interpretation. To give agents a reliable domain foundation, I am also building PetroBench, a benchmark of 38,581 questions across 19 petroleum subfields, and GAIA, a domain model trained on it. Earlier, my work on super-resolution for digital rock imaging appeared as a first-author paper in SPE Journal (2026); it taught me to keep asking whether details generated by a model are physically meaningful.',
+    },
+    {
+      zh: '如果你在做智能体记忆、工业软件自动化，或 AI 在能源领域的落地，欢迎交流。',
+      en: 'If you work on agent memory, industrial software automation, or AI for the energy industry, I would be glad to hear from you.',
     },
   ],
   details: [
@@ -70,6 +74,13 @@ export const site = {
       },
     },
     {
+      label: { zh: '博士课题', en: 'Doctoral research' },
+      value: {
+        zh: '面向工业工作流的状态感知大模型智能体',
+        en: 'State-aware LLM agents for industrial workflows',
+      },
+    },
+    {
       label: { zh: '教育背景', en: 'Education' },
       value: {
         zh: '帝国理工学院 应用计算科学与工程 硕士（2023）· 中国石油大学（北京）学士（2022）',
@@ -79,8 +90,8 @@ export const site = {
     {
       label: { zh: '研究关键词', en: 'Keywords' },
       value: {
-        zh: '数字岩心、图像超分辨率、多孔介质、计算流体力学、大语言模型',
-        en: 'Digital rock, image super-resolution, porous media, computational fluid dynamics, large language models',
+        zh: '大语言模型智能体、记忆与状态追踪、工业软件控制、油气工程、数字岩心',
+        en: 'LLM agents, memory and state tracking, industrial software control, petroleum engineering, digital rock',
       },
     },
   ],

@@ -21,6 +21,7 @@ export default defineConfig({
         main: path.resolve(__dirname, "index.html"),
         poreboost: path.resolve(__dirname, "poreboost.html"),
         threeSr: path.resolve(__dirname, "three-sr.html"),
+        agents: path.resolve(__dirname, "agents.html"),
       },
     },
   },
