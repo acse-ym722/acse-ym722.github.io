@@ -177,6 +177,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-weight: 700;
   line-height: 1.6;
 }
+.masthead-keywords > span { white-space: nowrap; }
+.keyword-separator { color: var(--ink-3); font-weight: 400; }
 
 /* Profile links */
 
@@ -395,6 +397,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .placeholder-note { color: var(--ink-3); font-size: 13px; }
 
 .details-list { margin: 2rem 0 0; border-top: 1px solid var(--hair); }
+.details-list > div:last-child { border-bottom: 0; }
 .details-list > div {
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);

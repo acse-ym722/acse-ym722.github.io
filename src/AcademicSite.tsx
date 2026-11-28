@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Fingerprint, Github, GraduationCap } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -172,7 +172,12 @@ function HomePage() {
       <div className="masthead-row">
         <p className="masthead-text">{site.heroDescription[language]}</p>
         <div className="masthead-side">
-          <p className="masthead-keywords">{site.availability[language]}</p>
+          <p className="masthead-keywords">
+            {site.availability[language].split(' · ').map((keyword, index) => <Fragment key={keyword}>
+              {index > 0 && <span className="keyword-separator"> · </span>}
+              <span>{keyword}</span>
+            </Fragment>)}
+          </p>
           <ProfileLinks language={language} />
         </div>
       </div>
@@ -352,7 +357,6 @@ function AboutPage() {
   return <div className="page about-page">
     <PageHeader title={language === 'zh' ? '关于孟洋' : 'About Meng Yang'} />
     <div className="about-body">
-      <p className="placeholder-note">{site.placeholder[language]}</p>
       {site.aboutParagraphs.map(paragraph => <p key={paragraph.en}>{paragraph[language]}</p>)}
       <dl className="details-list">{site.details.map(detail => <div key={detail.label.en}><dt>{detail.label[language]}</dt><dd>{detail.value[language]}</dd></div>)}</dl>
       <section className="profile-section">
