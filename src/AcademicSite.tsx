@@ -43,6 +43,8 @@ const copy = {
     zh: 'Google Scholar、ORCID 与 GitHub 均指向本人公开页面。',
     en: 'Google Scholar, ORCID, and GitHub link to my public profiles.',
   },
+  moreAbout: { zh: '更多关于我', en: 'More about me' },
+  explore: { zh: '展开研究主线', en: 'Explore research line' },
 }
 
 function useLanguage() {
@@ -63,10 +65,19 @@ function ScrollManager() {
   return null
 }
 
+function ProfileLinks({ language }: { language: Language }) {
+  return <ul className="profile-links">
+    <li><a href={site.scholar} target="_blank" rel="noreferrer"><GraduationCap size={15} strokeWidth={1.5} aria-hidden="true" />Google Scholar<ArrowUpRight size={12} strokeWidth={1.5} aria-hidden="true" /></a></li>
+    <li><a href={site.orcid} target="_blank" rel="noreferrer"><Fingerprint size={15} strokeWidth={1.5} aria-hidden="true" />ORCID<ArrowUpRight size={12} strokeWidth={1.5} aria-hidden="true" /></a></li>
+    <li><a href={site.github} target="_blank" rel="noreferrer"><Github size={15} strokeWidth={1.5} aria-hidden="true" />{ui.github[language]}<ArrowUpRight size={12} strokeWidth={1.5} aria-hidden="true" /></a></li>
+  </ul>
+}
+
 function SiteLayout({ language, onLanguageChange }: { language: Language; onLanguageChange: (language: Language) => void }) {
-  return <div className="site-shell">
-    <aside className="sidebar">
-      <div className="sidebar-top">
+  return <div className="site">
+    <a className="skip-link" href="#content">{language === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+    <header className="site-header">
+      <div className="header-inner">
         <Link className="identity" to="/" aria-label={language === 'zh' ? '返回首页' : 'Back to home'}>
           <span className="name">{site.name[language]}</span>
           <span className="role">{site.role[language]}</span>
@@ -77,8 +88,6 @@ function SiteLayout({ language, onLanguageChange }: { language: Language; onLang
             return <NavLink key={item} to={to} end={item === 'home'}>{ui.nav[item][language]}</NavLink>
           })}
         </nav>
-      </div>
-      <div className="sidebar-bottom">
         <button
           className="language-toggle"
           type="button"
@@ -86,42 +95,36 @@ function SiteLayout({ language, onLanguageChange }: { language: Language; onLang
           aria-label={ui.language[language]}
         >
           <span className={language === 'zh' ? 'selected' : ''}>中</span>
-          <span> / </span>
+          <span className="divider">/</span>
           <span className={language === 'en' ? 'selected' : ''}>EN</span>
         </button>
-        <div className="sidebar-profile-links">
-          <a className="github-link" href={site.scholar} target="_blank" rel="noreferrer">
-            <GraduationCap size={15} strokeWidth={1.6} />Google Scholar
-          </a>
-          <a className="github-link" href={site.orcid} target="_blank" rel="noreferrer">
-            <Fingerprint size={15} strokeWidth={1.6} />ORCID
-          </a>
-          <a className="github-link" href={site.github} target="_blank" rel="noreferrer">
-            <Github size={15} strokeWidth={1.6} />{ui.github[language]}
-          </a>
-        </div>
       </div>
-    </aside>
-    <main className="main-content">
+    </header>
+    <main className="main-content" id="content">
       <Outlet context={{ language } satisfies SiteContext} />
-      <footer className="site-footer">
-        <p>© {new Date().getFullYear()} {site.name[language]} · {ui.footer[language]}</p>
-        <a href={site.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a>
-      </footer>
     </main>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <p>© {new Date().getFullYear()} {site.name[language]} · {ui.footer[language]}</p>
+        <ProfileLinks language={language} />
+      </div>
+    </footer>
   </div>
 }
 
-function Section({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
-  return <section className={`content-section ${className}`}>
-    <div className="section-label">{label}</div>
-    <div className="section-content">{children}</div>
+function Block({ title, action, intro, children }: { title: string; action?: ReactNode; intro?: string; children: ReactNode }) {
+  return <section className="block">
+    <div className="block-head">
+      <h2>{title}</h2>
+      {action}
+    </div>
+    {intro && <p className="block-intro">{intro}</p>}
+    {children}
   </section>
 }
 
-function PageHeader({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children?: ReactNode }) {
+function PageHeader({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
   return <header className="page-header">
-    <p className="eyebrow">{eyebrow}</p>
     <h1>{title}</h1>
     {intro && <p className="page-intro">{intro}</p>}
     {children}
@@ -130,8 +133,11 @@ function PageHeader({ eyebrow, title, intro, children }: { eyebrow: string; titl
 
 function ResearchLinkRow({ link, language }: { link: ResearchLink; language: Language }) {
   const content = <>
-    <span className="resource-copy"><strong>{text(link.label, language)}</strong><small>{text(link.description, language)}</small></span>
-    {link.external ? <ExternalLink size={17} /> : <ArrowRight size={17} />}
+    <span className="resource-copy">
+      <span className="resource-label">{text(link.label, language)}</span>
+      <span className="resource-desc">{text(link.description, language)}</span>
+    </span>
+    {link.external ? <ExternalLink size={15} strokeWidth={1.5} aria-hidden="true" /> : <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />}
   </>
   return link.external
     ? <a className="resource-row" href={link.href} target="_blank" rel="noreferrer">{content}</a>
@@ -139,75 +145,85 @@ function ResearchLinkRow({ link, language }: { link: ResearchLink; language: Lan
 }
 
 function PostList({ items, language }: { items: Post[]; language: Language }) {
-  return <div className="post-list">
+  return <ul className="post-list">
     {items.map(post => {
       const { translation } = getTranslation(post, language)
       if (!translation) return null
-      return <Link className="post-row" to={`/writing/${post.slug}`} key={post.slug}>
-        <div className="post-meta"><time dateTime={post.date}>{post.date}</time><span>{kindLabels[translation.kind][language]}</span></div>
-        <div className="post-summary"><h3>{translation.title}</h3><p>{translation.excerpt}</p></div>
-        <ArrowUpRight className="post-arrow" size={18} strokeWidth={1.5} />
-      </Link>
+      return <li key={post.slug}>
+        <Link className="post-row" to={`/writing/${post.slug}`}>
+          <time dateTime={post.date}>{post.date}</time>
+          <span className="post-body">
+            <span className="post-title">{translation.title}</span>
+            <span className="post-excerpt">{translation.excerpt}</span>
+          </span>
+          <span className="post-kind">{kindLabels[translation.kind][language]}</span>
+        </Link>
+      </li>
     })}
-  </div>
+  </ul>
 }
 
 function HomePage() {
   const language = useLanguage()
   useDocumentTitle(language === 'zh' ? '孟洋 — 个人学术主页' : 'Meng Yang — Academic homepage')
   return <>
-    <section className="hero">
-      <p className="eyebrow">{language === 'zh' ? 'RESEARCH · WRITING · NOTES' : '研究 · 写作 · 笔记'}</p>
+    <section className="intro">
       <h1>{site.heroTitle[language]}</h1>
-      <p className="hero-description">{site.heroDescription[language]}</p>
-      <p className="availability"><span />{site.availability[language]}</p>
+      <p className="intro-text">{site.heroDescription[language]}</p>
+      <p className="intro-meta">{site.availability[language]}</p>
+      <ProfileLinks language={language} />
     </section>
-    <Section label={`01 / ${ui.nav.research[language]}`}>
-      <div className="writing-heading">
-        <p className="section-intro">{ui.researchIntro[language]}</p>
-        <Link className="section-more" to="/research">{copy.viewAll[language]} <ArrowRight size={14} /></Link>
-      </div>
-      <div className="research-list">
-        {researchLines.map(line => <Link className="research-item research-item-link" to={`/research/${line.slug}`} key={line.slug}>
-          <div><span className="research-index">{line.index}</span><h3>{text(line.shortTitle, language)}</h3></div>
-          <div><p>{text(line.summary, language)}</p><span className="inline-link">{language === 'zh' ? '展开研究主线' : 'Explore research line'} <ArrowRight size={14} /></span></div>
-        </Link>)}
-      </div>
-    </Section>
-    <Section label={`02 / ${ui.nav.writing[language]}`}>
-      <div className="writing-heading">
-        <p className="section-intro">{ui.writingIntro[language]}</p>
-        <Link className="section-more" to="/writing">{copy.viewAll[language]} <ArrowRight size={14} /></Link>
-      </div>
+
+    <Block
+      title={ui.nav.research[language]}
+      intro={ui.researchIntro[language]}
+      action={<Link className="block-more" to="/research">{copy.viewAll[language]}</Link>}
+    >
+      <ul className="research-list">
+        {researchLines.map(line => <li key={line.slug}>
+          <Link className="research-row" to={`/research/${line.slug}`}>
+            <span className="research-title">{text(line.shortTitle, language)}</span>
+            <span className="research-summary">{text(line.summary, language)}</span>
+            <span className="research-status">{text(line.status, language)}</span>
+          </Link>
+        </li>)}
+      </ul>
+    </Block>
+
+    <Block
+      title={ui.nav.writing[language]}
+      intro={ui.writingIntro[language]}
+      action={<Link className="block-more" to="/writing">{copy.viewAll[language]}</Link>}
+    >
       <PostList items={posts.slice(0, 4)} language={language} />
-    </Section>
-    <Section label={`03 / ${ui.nav.about[language]}`}>
-      <div className="about-copy"><p>{site.aboutParagraphs[0][language]}</p></div>
-      <Link className="text-arrow-link" to="/about">{language === 'zh' ? '更多关于我' : 'More about me'} <ArrowRight size={15} /></Link>
-    </Section>
+    </Block>
+
+    <p className="more-about"><Link to="/about">{copy.moreAbout[language]}<ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" /></Link></p>
   </>
 }
 
 function ResearchPage() {
   const language = useLanguage()
   useDocumentTitle(`${ui.nav.research[language]} — ${site.name[language]}`)
-  return <div className="standard-page">
+  return <div className="page">
     <PageHeader
-      eyebrow={`RESEARCH / ${ui.nav.research[language]}`}
-      title={language === 'zh' ? '让每项工作，都能接上下一步。' : 'Every project should lead somewhere.'}
+      title={language === 'zh' ? '科研' : 'Research'}
       intro={language === 'zh'
         ? '研究方向不是孤立成果的陈列架。每条主线持续收录研究问题、阶段进展、论文、代码、数据与后续工作。'
         : 'Research areas are not shelves of isolated outputs. Each line connects questions, milestones, papers, code, data, and what comes next.'}
     />
-    <div className="research-line-index">
-      {researchLines.map(line => <Link to={`/research/${line.slug}`} className="research-line-card" key={line.slug}>
-        <div className="research-line-top"><span>{line.index}</span><span>{text(line.status, language)}</span></div>
-        <h2>{text(line.shortTitle, language)}</h2>
-        <p>{text(line.summary, language)}</p>
-        <div className="keyword-list">{line.keywords.map(keyword => <span key={keyword.en}>{text(keyword, language)}</span>)}</div>
-        <span className="inline-link">{language === 'zh' ? '查看研究路径与成果' : 'View path and outputs'} <ArrowRight size={15} /></span>
-      </Link>)}
-    </div>
+    <ul className="research-index">
+      {researchLines.map(line => <li key={line.slug}>
+        <Link className="research-card" to={`/research/${line.slug}`}>
+          <span className="research-card-head">
+            <span className="research-title">{text(line.shortTitle, language)}</span>
+            <span className="research-status">{text(line.status, language)}</span>
+          </span>
+          <span className="research-summary">{text(line.summary, language)}</span>
+          <span className="research-keywords">{line.keywords.map(keyword => text(keyword, language)).join(' · ')}</span>
+        </Link>
+      </li>)}
+    </ul>
   </div>
 }
 
@@ -223,41 +239,44 @@ function ResearchDetailPage() {
     return translation?.research === line.slug
   })
 
-  return <article className="standard-page research-detail">
-    <Link className="back-link" to="/research"><ArrowLeft size={15} />{language === 'zh' ? '返回研究主线' : 'All research lines'}</Link>
-    <PageHeader eyebrow={`${line.index} / ${text(line.status, language)}`} title={text(line.title, language)} intro={text(line.summary, language)}>
-      <div className="keyword-list">{line.keywords.map(keyword => <span key={keyword.en}>{text(keyword, language)}</span>)}</div>
+  return <article className="page research-detail">
+    <Link className="back-link" to="/research"><ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />{language === 'zh' ? '全部研究主线' : 'All research lines'}</Link>
+    <PageHeader title={text(line.title, language)} intro={text(line.summary, language)}>
+      <p className="research-keywords">{text(line.status, language)}</p>
+      <p className="research-keywords">{line.keywords.map(keyword => text(keyword, language)).join(' · ')}</p>
     </PageHeader>
 
-    <Section label={`01 / ${copy.researchQuestion[language]}`}>
+    <Block title={copy.researchQuestion[language]}>
       <p className="research-question">{text(line.question, language)}</p>
-    </Section>
+    </Block>
 
-    <Section label={`02 / ${copy.researchPath[language]}`}>
-      <ol className="research-timeline">
-        {line.stages.map((stage, index) => <li key={stage.title.en}>
-          <span className="timeline-number">{String(index + 1).padStart(2, '0')}</span>
-          <div><span className="timeline-date">{text(stage.date, language)}</span><h3>{text(stage.title, language)}</h3><p>{text(stage.summary, language)}</p></div>
+    <Block title={copy.researchPath[language]}>
+      <ol className="timeline">
+        {line.stages.map(stage => <li key={stage.title.en}>
+          <span className="timeline-date">{text(stage.date, language)}</span>
+          <span className="timeline-body">
+            <span className="timeline-title">{text(stage.title, language)}</span>
+            <span className="timeline-summary">{text(stage.summary, language)}</span>
+          </span>
         </li>)}
       </ol>
-    </Section>
+    </Block>
 
-    <Section label={`03 / ${copy.resources[language]}`}>
-      <div className="resource-table">{line.resources.map(resource => <ResearchLinkRow key={resource.href} link={resource} language={language} />)}</div>
+    <Block title={copy.resources[language]}>
+      <div className="resource-list">{line.resources.map(resource => <ResearchLinkRow key={resource.href} link={resource} language={language} />)}</div>
       {line.interactive && <div className="case-invitation">
-        <span className="eyebrow">INTERACTIVE CASE / 独立案例</span>
-        <h2>{language === 'zh' ? '不只阅读结论，也亲手走一遍研究。' : 'Do not just read the results. Walk through the research.'}</h2>
-        <p>{text(line.interactive.description, language)}</p>
-        <Link className="primary-link" to={line.interactive.href}>{text(line.interactive.label, language)} <ArrowUpRight size={17} /></Link>
+        <p className="case-label">{language === 'zh' ? '独立案例' : 'Interactive case'}</p>
+        <p className="case-title">{language === 'zh' ? '不只阅读结论，也亲手走一遍研究。' : 'Do not just read the results. Walk through the research.'}</p>
+        <p className="case-desc">{text(line.interactive.description, language)}</p>
+        <Link className="case-link" to={line.interactive.href}>{text(line.interactive.label, language)}<ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></Link>
       </div>}
-    </Section>
+    </Block>
 
-    <Section label={`04 / ${copy.next[language]}`}>
-      <p className="section-intro">{copy.nextIntro[language]}</p>
-      <ol className="question-list">{line.nextQuestions.map((question, index) => <li key={question.en}><span>0{index + 1}</span><p>{text(question, language)}</p></li>)}</ol>
-    </Section>
+    <Block title={copy.next[language]} intro={copy.nextIntro[language]}>
+      <ol className="question-list">{line.nextQuestions.map(question => <li key={question.en}>{text(question, language)}</li>)}</ol>
+    </Block>
 
-    {related.length > 0 && <Section label={`05 / ${copy.related[language]}`}><PostList items={related} language={language} /></Section>}
+    {related.length > 0 && <Block title={copy.related[language]}><PostList items={related} language={language} /></Block>}
   </article>
 }
 
@@ -271,22 +290,17 @@ function WritingPage() {
     return translation?.kind === filter
   }), [filter, language])
 
-  return <div className="standard-page">
+  return <div className="page">
     <PageHeader
-      eyebrow={`WRITING / ${ui.nav.writing[language]}`}
-      title={language === 'zh' ? '把阅读、思考与方法留下来。' : 'Keep the reading, thinking, and methods.'}
+      title={language === 'zh' ? '文章' : 'Writing'}
       intro={language === 'zh'
-        ? '这里混合收录已发表论文的解读、个人随笔、有趣文章的阅读笔记，以及从私有原稿库中选择性公开的技术教程。'
+        ? '混合收录已发表论文的解读、个人随笔、有趣文章的阅读笔记，以及从私有原稿库中选择性公开的技术教程。'
         : 'A mixed archive of published-paper explanations, personal essays, notes on interesting reading, and technical guides selectively released from a private draft library.'}
     />
-    <div className="writing-taxonomy" aria-label={language === 'zh' ? '文章分类' : 'Article categories'}>
-      {(Object.keys(kindLabels) as PostKind[]).map((kind, index) => <div key={kind}><span>0{index + 1}</span><strong>{kindLabels[kind][language]}</strong></div>)}
-    </div>
     <div className="filter-bar" role="group" aria-label={language === 'zh' ? '筛选文章' : 'Filter articles'}>
-      <button type="button" className={filter === 'all' ? 'active' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>{copy.all[language]} <span>{posts.length}</span></button>
+      <button type="button" className={filter === 'all' ? 'active' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>{copy.all[language]}<span>{posts.length}</span></button>
       {(Object.keys(kindLabels) as PostKind[]).map(kind => <button type="button" key={kind} className={filter === kind ? 'active' : ''} aria-pressed={filter === kind} onClick={() => setFilter(kind)}>{kindLabels[kind][language]}</button>)}
     </div>
-    <p className="filter-result">{language === 'zh' ? `显示 ${filtered.length} 篇文章` : `${filtered.length} article${filtered.length === 1 ? '' : 's'}`}</p>
     {filtered.length ? <PostList items={filtered} language={language} /> : <div className="empty-state"><p>{copy.empty[language]}</p><button type="button" onClick={() => setFilter('all')}>{copy.all[language]}</button></div>}
   </div>
 }
@@ -301,9 +315,13 @@ function PostPage() {
 
   if (!post || !translation || !result) return <NotFoundPage />
   return <article className={`article-page${translation.kind === 'essay' ? ' essay-page' : ''}`}>
-    <Link className="back-link" to="/writing"><ArrowLeft size={15} />{ui.back[language]}</Link>
+    <Link className="back-link" to="/writing"><ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />{ui.back[language]}</Link>
     <header className="article-header">
-      <div className="article-meta"><span>{kindLabels[translation.kind][language]}</span><time dateTime={post.date}>{post.date}</time><span>{translation.category}</span></div>
+      <p className="article-meta">
+        <span>{kindLabels[translation.kind][language]}</span>
+        <time dateTime={post.date}>{post.date}</time>
+        {translation.category !== kindLabels[translation.kind][language] && <span>{translation.category}</span>}
+      </p>
       <h1>{translation.title}</h1>
       <p className="article-deck">{translation.excerpt}</p>
     </header>
@@ -318,8 +336,8 @@ function PostPage() {
       }}
     >{translation.body}</ReactMarkdown></div>
     {translation.research && getResearchLine(translation.research) && <div className="article-end">
-      <span className="eyebrow">{language === 'zh' ? '所属研究主线' : 'RESEARCH LINE'}</span>
-      <Link className="text-arrow-link" to={`/research/${translation.research}`}>{text(getResearchLine(translation.research)!.shortTitle, language)} <ArrowRight size={15} /></Link>
+      <span>{language === 'zh' ? '所属研究主线' : 'Research line'}</span>
+      <Link to={`/research/${translation.research}`}>{text(getResearchLine(translation.research)!.shortTitle, language)}<ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" /></Link>
     </div>}
   </article>
 }
@@ -327,27 +345,25 @@ function PostPage() {
 function AboutPage() {
   const language = useLanguage()
   useDocumentTitle(`${ui.nav.about[language]} — ${site.name[language]}`)
-  return <div className="standard-page about-page">
-    <PageHeader eyebrow={`ABOUT / ${ui.nav.about[language]}`} title={language === 'zh' ? '关于孟洋' : 'About Meng Yang'} />
-    <p className="placeholder-note">{site.placeholder[language]}</p>
-    <div className="about-copy">{site.aboutParagraphs.map(paragraph => <p key={paragraph.en}>{paragraph[language]}</p>)}</div>
-    <dl className="details-list">{site.details.map(detail => <div key={detail.label.en}><dt>{detail.label[language]}</dt><dd>{detail.value[language]}</dd></div>)}</dl>
-    <section className="profile-section">
-      <span className="eyebrow">{copy.profiles[language]}</span>
-      <p>{copy.profileNote[language]}</p>
-      <div className="profile-links">
-        <a className="text-arrow-link" href={site.scholar} target="_blank" rel="noreferrer"><GraduationCap size={16} />Google Scholar <ArrowUpRight size={14} /></a>
-        <a className="text-arrow-link" href={site.orcid} target="_blank" rel="noreferrer"><Fingerprint size={16} />ORCID <span className="profile-identifier">0000-0002-4444-5445</span><ArrowUpRight size={14} /></a>
-        <a className="text-arrow-link" href={site.github} target="_blank" rel="noreferrer"><Github size={16} />{ui.github[language]} <ArrowUpRight size={14} /></a>
-      </div>
-    </section>
+  return <div className="page about-page">
+    <PageHeader title={language === 'zh' ? '关于孟洋' : 'About Meng Yang'} />
+    <div className="about-body">
+      <p className="placeholder-note">{site.placeholder[language]}</p>
+      {site.aboutParagraphs.map(paragraph => <p key={paragraph.en}>{paragraph[language]}</p>)}
+      <dl className="details-list">{site.details.map(detail => <div key={detail.label.en}><dt>{detail.label[language]}</dt><dd>{detail.value[language]}</dd></div>)}</dl>
+      <section className="profile-section">
+        <h2>{copy.profiles[language]}</h2>
+        <p>{copy.profileNote[language]}</p>
+        <ProfileLinks language={language} />
+      </section>
+    </div>
   </div>
 }
 
 function NotFoundPage() {
   const language = useLanguage()
   useDocumentTitle(`404 — ${site.name[language]}`)
-  return <div className="missing-page"><p className="eyebrow">404 / NOT FOUND</p><h1>{language === 'zh' ? '这个页面还没有被写入。' : 'This page has not been written yet.'}</h1><Link className="back-link" to="/">{language === 'zh' ? '返回首页' : 'Back home'}</Link></div>
+  return <div className="missing-page"><h1>{language === 'zh' ? '这个页面还没有被写入。' : 'This page has not been written yet.'}</h1><Link className="back-link" to="/">{language === 'zh' ? '返回首页' : 'Back home'}</Link></div>
 }
 
 function InteractiveCase() {

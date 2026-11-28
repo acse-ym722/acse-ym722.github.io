@@ -82,7 +82,7 @@ research: super-resolution
 - `reading`：有趣文章与资料的阅读笔记。
 - `guide`：选择公开的技术教程。
 
-`research` 是可选项，不需要关联研究主线时可省略。文章按日期自动排序，不需要手动修改列表。标记为 `essay` 的文章会自动使用细方格与磨砂纸背景；Markdown 中的 HTTP/HTTPS 链接会自动在新标签页打开。
+`research` 是可选项，不需要关联研究主线时可省略。文章按日期自动排序，不需要手动修改列表。Markdown 中的 HTTP/HTTPS 链接会自动在新标签页打开。
 
 ## 私有教程与选择性开源
 
