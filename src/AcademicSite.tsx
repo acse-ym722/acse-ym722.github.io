@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Fingerprint, Github, GraduationCap, LockKeyhole } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Fingerprint, Github, GraduationCap, MapPin } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import {
@@ -176,14 +176,14 @@ function HomePage() {
             {site.availability[language].split(' · ').map(keyword => <span key={keyword}>{keyword}</span>)}
           </p>
           <ProfileLinks language={language} />
-          <a className="campus-link" href="https://eit-campus-ym722.sunnytetra2048.chatgpt.site/" target="_blank" rel="noreferrer">
-            <LockKeyhole size={14} aria-hidden="true" />
-            {language === 'zh' ? '东理筑境 · 在线漫游' : 'EIT Campus · Private 3D tour'}
+          <a className="campus-link" href="https://acse-ym722.github.io/EIT-Campus/" target="_blank" rel="noreferrer">
+            <MapPin size={14} aria-hidden="true" />
+            {language === 'zh' ? '东理筑境 · 在线漫游' : 'EIT Campus · 3D tour'}
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
           <a className="campus-link" href="https://github.com/acse-ym722/EIT-Campus" target="_blank" rel="noreferrer">
-            <LockKeyhole size={14} aria-hidden="true" />
-            {language === 'zh' ? '东理筑境 · 私有仓库' : 'EIT Campus · Private repository'}
+            <Github size={14} aria-hidden="true" />
+            {language === 'zh' ? '东理筑境 · 开源代码' : 'EIT Campus · Source code'}
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
         </div>
