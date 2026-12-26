@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Fingerprint, Github, GraduationCap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Fingerprint, Github, GraduationCap, LockKeyhole } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import {
@@ -176,6 +176,11 @@ function HomePage() {
             {site.availability[language].split(' · ').map(keyword => <span key={keyword}>{keyword}</span>)}
           </p>
           <ProfileLinks language={language} />
+          <a className="campus-link" href="https://github.com/acse-ym722/EIT-Campus" target="_blank" rel="noreferrer">
+            <LockKeyhole size={14} aria-hidden="true" />
+            {language === 'zh' ? '东理筑境 · 私有仓库' : 'EIT Campus · Private repository'}
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

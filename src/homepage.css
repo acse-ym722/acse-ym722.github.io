@@ -585,3 +585,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .site-header, .site-footer, .back-link { display: none; }
   body { background: #fff; }
 }
+
+.campus-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .88rem;
+  color: inherit;
+}
+.campus-link:hover { text-decoration: underline; }
