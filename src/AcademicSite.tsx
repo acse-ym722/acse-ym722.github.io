@@ -176,6 +176,11 @@ function HomePage() {
             {site.availability[language].split(' · ').map(keyword => <span key={keyword}>{keyword}</span>)}
           </p>
           <ProfileLinks language={language} />
+          <a className="campus-link" href="https://eit-campus-ym722.sunnytetra2048.chatgpt.site/" target="_blank" rel="noreferrer">
+            <LockKeyhole size={14} aria-hidden="true" />
+            {language === 'zh' ? '东理筑境 · 在线漫游' : 'EIT Campus · Private 3D tour'}
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
           <a className="campus-link" href="https://github.com/acse-ym722/EIT-Campus" target="_blank" rel="noreferrer">
             <LockKeyhole size={14} aria-hidden="true" />
             {language === 'zh' ? '东理筑境 · 私有仓库' : 'EIT Campus · Private repository'}
